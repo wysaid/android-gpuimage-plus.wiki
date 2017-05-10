@@ -1,7 +1,7 @@
 
 ## English Ver ##
 
-The english version: [https://github.com/wysaid/android-gpuimage-plus/wiki/Parsing-String-Rule-En](https://github.com/wysaid/android-gpuimage-plus/wiki/Parsing-String-Rule-En)
+The english version: "(https://github.com/wysaid/android-gpuimage-plus/wiki/Parsing-String-Rule-En)":(https://github.com/wysaid/android-gpuimage-plus/wiki/Parsing-String-Rule-En)
 
 ## Chinese Ver ##
 
