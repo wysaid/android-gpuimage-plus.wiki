@@ -3,9 +3,8 @@ All filters can be done by the filter effect rule string. (Editor: https://githu
 
 EffectString rule:
 
-1. 每一步不同的处理均以'&#64;'开头，后面跟处理方式。中间可以有空格或者没有
-例: "&#64; method" 或者 "&#64;method" 均为正确格式。method后面可以跟任意个字符，以空格隔开。
-method后面的所有字符(直到下一个"&#64;"符号或者字符串结束)将作为参数传递给该method对应的Parser.
+1. Each step should start with '&#64;'，and followed by the function name. There can be any spaces between them.
+For example: "&#64; method" and "&#64;method" are both valid。There can be some characters after the 'method' separated by spaces. The characters after the 'method' and before the next '&#64;' will be passed to the paired parser.
 
 2. curve方法参数解释： &#64;curve方法格式为 "&#64;curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
 &lt;argN&gt; 的格式有两种： "RGB (x1,y1) (xn, yn)", xn和yn分别表示0~255之间的数字
