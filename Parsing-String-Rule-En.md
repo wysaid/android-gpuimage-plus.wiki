@@ -141,7 +141,7 @@ Please see the demo for more details.
 
 #### krblend format: "@krblend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
 
-&lt;function&gt; &lt;texture&gt; &lt;intensity&gt; are the same to (normal blend)[https://github.com/wysaid/android-gpuimage-plus/wiki/Parsing-String-Rule-En/_edit#21-normal-blend]
+&lt;function&gt; &lt;texture&gt; &lt;intensity&gt; are the same to [https://github.com/wysaid/android-gpuimage-plus/wiki/Parsing-String-Rule-En/_edit#21-normal-blend](normal blend)
 
 方法参数解释： @krblend方法格式与blend方法一样。参见@blend方法。
  另, krblend所有参数以及用法均与blend方法一致。区别在于krblend方法进行纹理处理时，
