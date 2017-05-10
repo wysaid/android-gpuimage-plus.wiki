@@ -157,17 +157,17 @@ Please see the demo for more details.
 
 &lt;color&gt; including four float number, stands for a color's four channels(r, g, b, a). Range: &#91;0, 1&#93; or &#91;0, 255&#93;
 
-Note: if any of the four number of &lt;color&gt; is bigger than 1.0, they will be divided by 255.0. 
+Note: if the alpha of the provided color is bigger than 1.0, the four channels of the color will be divided by 255.0. 
 
-So for color like "255, 0, 0, 255", you can also write as "1, 0, 0, 1"
+e.g. the color RGBA(255, 0, 0, 255) is the same to RGBA(1, 0, 0, 1).
 
 Example:
 
 ```
-To do a 90%-intensity overlay blending with the color RGBA(255, 0, 127.5, 255)
-例: 使用纯红色进行叠加，强度为90%
-格式： "@pixblend overlay 1 0 0 0 90"  --&gt;注意，中间的颜色值可以写为小数。当alpha值大于1时，所有颜色参数值域范围将被认为是&#91;0, 255&#93; 否则被认为是&#91;0, 1&#93;
+To do a 90%-intensity overlay blending with the color RGBA(255, 0, 0, 255):
 
+"@pixblend overlay 1 0 0 255 90"
+"@pixblend overlay 255 0 0 255 90"
 ```
 
 5. selfblend方法参数解释： @selfblend方法格式为 "@selfblend &lt;function&gt; &lt;intensity&gt;"
