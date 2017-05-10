@@ -119,7 +119,7 @@ Tips: "AAA [BBB]" means BBB is short for AAA.
   colorbw
 ```
 
-The meaning of the blend modes can be seen at [blend mode wiki](https://en.wikipedia.org/wiki/Blend_modes)
+The meaning of the blend modes can be found at [blend mode wiki](https://en.wikipedia.org/wiki/Blend_modes)
 
 &lt;texture&gt; means the resource image name with postfix. e.g. "demo.png".
 
