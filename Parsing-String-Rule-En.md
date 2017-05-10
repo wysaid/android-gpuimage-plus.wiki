@@ -49,55 +49,61 @@ The rule string is:
 "@curve R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
 ```
 
-   PS: if there are some continuous curve filters, you can combine them to one curve function. 
-   
-   This will reduce the processing time. 
-   
-   For example, if you're doing both of the two curve function above(example ① and ②) continuously, 
-   
-   You can write your rule like this: "@curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
+PS: if there are some continuous curve filters, you can combine them to one curve function. 
+
+This will reduce the processing time. 
+
+For example, if you're doing both of the two curve function above(example ① and ②) continuously, 
+
+You can write your rule like this: "@curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
 ## 2. blend:
-   blend format: "@blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
 
-   value for &lt;function&gt;
+###blend format: "@blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
 
-		正常: mix
-		溶解: dissolve&#91;dsv&#93;
+Value for &lt;function&gt; should be:
 
-		变暗:     darken&#91;dk&#93;
-		正片叠底: multiply&#91;mp&#93;
-		颜色加深: colorburn&#91;cb&#93;
-		线性加深: linearburn&#91;lb&#93;
-		深色:     darkercolor&#91;dc&#93;
+```
+	mix
+	dissolve [dsv];
 
-		变亮:     lighten&#91;lt&#93;
-		滤色:     screen&#91;sr&#93;
-		颜色减淡: colordodge&#91;cd&#93;
-		线性减淡: lineardodge&#91;ld&#93;
-		浅色:     lightercolor&#91;lc&#93;
+	darken [dk]
+	multiply [mp]
+	colorburn [cb]
+	linearburn [lb]
+	darkercolor [dc]
 
-		叠加:     overlay&#91;ol&#93;
-		柔光:     softlight&#91;sl&#93;
-		强光:     hardlight&#91;hl&#93;
-		亮光:     vividlight&#91;vvl&#93;
-		线性光:   linearlight&#91;ll&#93;
-		点光:     pinlight&#91;pl&#93;
-		实色混合: hardmix&#91;hm&#93;
+	lighten [lt]
+	screen [sr]
+	colordodge [cd]
+	lineardodge [ld]
+	lightercolor [lc]
 
-		差值:     difference&#91;dif&#93;
-		排除:     exclude&#91;ec&#93;
-		减去:     subtract&#91;sub&#93;
-		划分:     divide&#91;div&#93;
+	overlay [ol]
+	softlight [sl]
+	hardlight [hl]
+	vividlight [vvl]
+	linearlight [ll]
+	pinlight [pl]
+	hardmix [hm]
 
-		色相:     hue
-		饱和度:   saturation&#91;sat&#93;
-		颜色:     color&#91;cl&#93;
-		明度:     luminosity&#91;lum&#93;
+	difference [dif]
+	exclude [ec]
+	subtract [sub]
+	divide [div]
 
-		相加:     add
-		反向加:   addrev
-		黑白:     colorbw  //此方法仅依据texture的alpha通道将src color置换为黑白.
+	hue
+	saturation [sat]
+	color [cl]
+	luminosity [lum]
+
+/// The three blend mode can not be found in the wiki.
+	add   // just add the src&dst
+	addrev  // dst.rgb = src.rgb * (1.0 - dst.a) + dst.rgb;
+	colorbw  // dst.rgb = mix(src.rgb, vec3(dot(src.rgb, vec3(0.299, 0.587, 0.114))), dst.a); Note: dst.rgb is not used.
+```
+
+The meaning of the blend modes can be seen at (blend mode wiki)[https://en.wikipedia.org/wiki/Blend_modes]
 
 注: &#91;&#93; 中的表示该值的缩写，可以使用缩写代替原本过长的参数值。
 
