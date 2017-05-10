@@ -21,9 +21,9 @@ The rule string looks like this:
 
    &lt;argN&gt; has two kind: 
 
-       ① "RGB (x1,y1) (xn, yn)", range of xn and yn: [0, 255]
+   ① "RGB (x1,y1) (xn, yn)", range of xn and yn: [0, 255]
 
-       ② "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
+   ② "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
 
    The R，G，B stands for the red, green and blue channel. The points after the channel are the control points of that channel.
 
@@ -32,13 +32,21 @@ The rule string looks like this:
    ###The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools). 
 
    > Example: 
+   >
    > ① To apply a curve-filter with control point (0, 0) (100, 200) (255, 255), 
-   the rule string is: "&#64;curve RGB(0,0) (100, 200) (255, 255)".
+   >
+   > The rule string is: "&#64;curve RGB(0,0) (100, 200) (255, 255)".
+   >
    > ② To apply a curve-filter with control point of R channel (0, 0) (100, 150) (255, 255), RGB channel (0, 0) (200, 150) (255, 255),
+   >
    > the rule string is: "&#64;curve R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
+   >
    > PS: if there are some continuous steps of curve-filter, you can combine them to one curve function. 
+   >
    > This will reduce the processing time. 
+   >
    > For example, if you're doing both of the two curve function above(example ① and ②) continuously, 
+   >
    > You can write your rule like this: "&#64;curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
 ## 2. blend:
