@@ -42,12 +42,10 @@ Example:
 The rule string is: "@curve RGB(0,0) (100, 200) (255, 255)".
 
 ② To apply a curve-filter with control point of 
-
-      R channel (0, 0) (100, 150) (255, 255), 
-      RGB channel (0, 0) (200, 150) (255, 255),
+   R channel (0, 0) (100, 150) (255, 255), 
+   RGB channel (0, 0) (200, 150) (255, 255),
    
 The rule string is: 
-
 "@curve R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
 ```
 
