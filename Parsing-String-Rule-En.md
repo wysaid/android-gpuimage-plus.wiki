@@ -59,7 +59,9 @@ You can write your rule like this: "@curve RGB(0,0) (100, 200) (255, 255) R(0,0)
 
 ## 2. blend
 
-### 2.1 normal blend format: "@blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
+### 2.1 normal blend
+
+#### blend format: "@blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
 
 This function will scale the blending image to fit the dst image.
 
@@ -128,7 +130,7 @@ To do a 80%-intensity overlay blending with the resource image "src.jpg":
 "@blend overlay src.jpg 80"
 
 Both of the above strings are OK. 
-If you have set the image loading callback, 
+If you have set the image-loading callback, 
 the name string "src.jpg" will be passed to your callback.
 If your callback returns the right image, you will get the right result.
 Or the filter may be invalid. 
@@ -136,6 +138,10 @@ Please see the demo for more details.
 ```
 
 ### 2.2 krblend
+
+#### krblend format: "@krblend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
+
+&lt;function&gt; &lt;texture&gt; &lt;intensity&gt; are the same to function KR
 
 方法参数解释： @krblend方法格式与blend方法一样。参见@blend方法。
  另, krblend所有参数以及用法均与blend方法一致。区别在于krblend方法进行纹理处理时，
