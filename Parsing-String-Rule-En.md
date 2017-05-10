@@ -22,9 +22,9 @@ The rule string looks like this:
    &lt;argN&gt; has two kind: 
 
 ```
-   ① "RGB (x1,y1) (xn, yn)", range of xn and yn: [0, 255]
+① "RGB (x1,y1) (xn, yn)", range of xn and yn: [0, 255]
 
-   ② "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
+② "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
 ```
 
    The R，G，B stands for the red, green and blue channel. The points after the channel are the control points of that channel.
