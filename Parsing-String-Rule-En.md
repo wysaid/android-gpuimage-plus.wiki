@@ -158,8 +158,7 @@ Please see the demo for more details.
 &lt;color&gt; including four float number, stands for a color's four channels(r, g, b, a). Range: &#91;0, 1&#93; or &#91;0, 255&#93;
 
 Note: if the alpha of the provided color is bigger than 1.0, the four channels of the color will be divided by 255.0. 
-
-e.g. the color RGBA(255, 0, 0, 255) is the same to RGBA(1, 0, 0, 1).
+So the color RGBA(255, 0, 0, 255) is the same to RGBA(1, 0, 0, 1).
 
 Example:
 
