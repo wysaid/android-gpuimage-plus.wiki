@@ -122,12 +122,17 @@ The meaning of the blend modes can be seen at [blend mode wiki](https://en.wikip
 Example: 
 
 ```
-To use the resource image "src.jpg" to do the overlay blending with intensity 80%:
+To do a 80%-intensity overlay blending with the resource image "src.jpg":
 
 "@blend ol src.jpg 80"
 "@blend overlay src.jpg 80"
 
-Both of the above strings are OK.
+Both of the above strings are OK. 
+If you have set the image loading callback, 
+the name string "src.jpg" will be passed to your callback.
+If your callback returns the right image, you will get the right result.
+Or the filter may be invalid. 
+Please see the demo for more details.
 ```
 
 ### 2.2 krblend
