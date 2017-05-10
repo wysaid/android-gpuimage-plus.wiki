@@ -110,7 +110,7 @@ Value for &lt;function&gt; should be:
   colorbw
 ```
 
-The meaning of the blend modes can be seen at (blend mode wiki)[https://en.wikipedia.org/wiki/Blend_modes]
+The meaning of the blend modes can be seen at [blend mode wiki](https://en.wikipedia.org/wiki/Blend_modes)
 
 注: &#91;&#93; 中的表示该值的缩写，可以使用缩写代替原本过长的参数值。
 
