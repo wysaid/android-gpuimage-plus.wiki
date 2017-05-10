@@ -230,7 +230,8 @@ blur:
   If intensity = 0, the result is the same to the origin.
   If intensity > 0, the result is more blurred than the origin.
 
->This function is not recommanded, there are some other blur functions outof "adjust" module.
+This function is not recommanded, 
+there are some other blur functions outof "adjust" module.
 
 whitebalance:
   Param num: 2 (temperature, tint).
@@ -277,9 +278,10 @@ colorbalance:
 lut: (tips: lookup table)
   Param num 1 (lookup table resource name)
 
-  e.g. "@lookup lookup.png" // lookup.png should be a 512x512 lookup table image file.
+  e.g. "@lookup lookup.png" 
 
-  Note: It's a usefull function, you can see it in the demo(both Andoird&iOS).
+  Note: lookup.png should be a 512x512 lookup table image file.
+  It's a usefull function, you can see it in the demo(both Andoird&iOS).
 ```
 
 # not finished...
