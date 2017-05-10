@@ -128,7 +128,7 @@ The meaning of the blend modes can be seen at [blend mode wiki](https://en.wikip
 Example: 
 
 ```
-To do a 80%-intensity overlay blending with the resource image "src.jpg":
+To do a 80% overlay blending with the resource image "src.jpg":
 
 "@blend ol src.jpg 80"
 "@blend overlay src.jpg 80"
@@ -164,7 +164,7 @@ e.g. the color RGBA(255, 0, 0, 255) is the same to RGBA(1, 0, 0, 1).
 Example:
 
 ```
-To do a 90%-intensity overlay blending with the color RGBA(255, 0, 0, 255):
+To do a 90% overlay blending with the color RGBA(255, 0, 0, 255):
 
 "@pixblend overlay 1 0 0 255 90"
 "@pixblend overlay 255 0 0 255 90"
