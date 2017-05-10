@@ -22,13 +22,17 @@ The rule string looks like this:
 &lt;argN&gt; has two kind: 
 
 ```
-① "RGB (x1,y1) (xn, yn)", 
-② "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
+① "RGB (x1, y1) (xn, yn)", 
+② "R (rx1, ry1) ... (rxn, ryn) G (gx1, gy1) ... (gxn, gyn) B (bx1, by1)...(bxn, byn)"
 
 The range of the numbers should be [0, 255].
 ```
 
-The R，G，B stands for the red, green and blue channel. The points after the channel are the control points of that channel.
+The R，G，B stands for the red, green and blue channel. 
+
+The RGB stands for all the three channels.
+
+The points after the channel name are the control points of that channel.
 
 There can be any spaces between each parameter.
 
@@ -39,14 +43,14 @@ Example:
 ```
 ① To apply a curve-filter with control point (0, 0) (100, 200) (255, 255), 
 
-The rule string is: "@curve RGB(0,0) (100, 200) (255, 255)".
+The rule string is: "@curve RGB(0, 0) (100, 200) (255, 255)".
 
 ② To apply a curve-filter with control point of 
    R channel (0, 0) (100, 150) (255, 255), 
    RGB channel (0, 0) (200, 150) (255, 255),
    
 The rule string is: 
-"@curve R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
+"@curve R(0, 0) (50, 25) (255, 255) G(0, 0) (100, 150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
 ```
 
 PS: if there are some continuous curve filters, you can combine them to one curve function. 
@@ -55,7 +59,7 @@ This will reduce the processing time.
 
 For example, if you're doing both of the two curve function above(example ① and ②) continuously, 
 
-You can write your rule like this: "@curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
+You can write your rule like this: "@curve RGB(0, 0) (100, 200) (255, 255) R(0, 0) (50, 25) (255, 255) G(0, 0) (100, 150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
 ## 2. blend
 
@@ -143,16 +147,28 @@ Please see the demo for more details.
 
 &lt;function&gt; &lt;texture&gt; &lt;intensity&gt; are the same to [normal blend](#21-normal-blend)
 
-方法参数解释： @krblend方法格式与blend方法一样。参见@blend方法。
- 另, krblend所有参数以及用法均与blend方法一致。区别在于krblend方法进行纹理处理时，
- 将固定纹理的比例以及对纹理进行等比例缩放以使最终覆盖全图。
+>krblend will keep the resource image's aspect ratio while blending. (like AspectFill)
 
-4. pixblend方法参数解释： @pixblend方法格式为 "@pixblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt;"
-&lt;function&gt;参数与blend方法相同，请直接参考blend方法。
-&lt;intensity&gt;参数含义与blend方法相同，请直接参考blend方法。
-&lt;color&gt;参数包含四个浮点数，分别表示这个颜色的r,g,b,a，取值范围为 &#91;0, 1&#93; 或者 &#91;0, 255&#93;
+### 2.3 pixblend
+
+#### pixblend format: "@pixblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt;"
+
+&lt;function&gt; &lt;intensity&gt; are the same to [normal blend](#21-normal-blend)
+
+&lt;color&gt; including four float number, stands for a color's four channels(r, g, b, a). Range: &#91;0, 1&#93; or &#91;0, 255&#93;
+
+Note: if any of the four number of &lt;color&gt; is bigger than 1.0, they will be divided by 255.0. 
+
+So for color like "255, 0, 0, 255", you can also write as "1, 0, 0, 1"
+
+Example:
+
+```
+To do a 90%-intensity overlay blending with the color RGBA(255, 0, 127.5, 255)
 例: 使用纯红色进行叠加，强度为90%
 格式： "@pixblend overlay 1 0 0 0 90"  --&gt;注意，中间的颜色值可以写为小数。当alpha值大于1时，所有颜色参数值域范围将被认为是&#91;0, 255&#93; 否则被认为是&#91;0, 1&#93;
+
+```
 
 5. selfblend方法参数解释： @selfblend方法格式为 "@selfblend &lt;function&gt; &lt;intensity&gt;"
 注： 此方法中对应的参数与blend方法相同，区别在于没有&lt;texture&gt;参数。本方法将使用待处理图片自身颜色进行混合。
@@ -304,7 +320,7 @@ lerp (lerp blur): 后接两个个参数 模糊级别&#91;0, 1&#93;, 模糊基数
    新增 @dynamic 方法， 专门提供各种动态滤镜效果， 格式: "@dynamic &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
    注意: 特效编辑器不提供 dynamic 方法的编辑
 
-wave (动态波纹, 2015-11-18加入) 后接1,3,或4个参数
+wave (动态波纹, 2015-11-18加入) 后接1, 3, 或4个参数
 ①若后接一个参数，波纹动态，该参数表示 autoMotionSpeed, 也就是自动更新速度. (具体参见wave filter定义)
 ②若后接三个参数, 波纹静态, 第一个参数表示 motion, 第二个表示 angle, 第三个表示 strength(具体参见wave filter定义)
 ③若后接四个参数, 波纹动态，前三个参数含义与②一致, 第四个参数表示 autoMotionSpeed
