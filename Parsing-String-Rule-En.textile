@@ -6,6 +6,8 @@ EffectString rule:
 Each step should start with '&#64;'，and followed by the function name. There can be any spaces between them.
 For example: "&#64; method" and "&#64;method" are both valid。There can be some characters after the 'method' separated by spaces. The characters after the 'method' and before the next '&#64;' will be passed to the paired parser.
 
+===============================   Rule   ====================================
+
 1. curve方法参数解释： &#64;curve方法格式为 "&#64;curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
 &lt;argN&gt; 的格式有两种： "RGB (x1,y1) (xn, yn)", xn和yn分别表示0~255之间的数字
 或者 "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
