@@ -15,9 +15,9 @@ The rule string looks like this:
 >
 >&lt;args_for_method*&gt; represents for the additional arguments for the method*.
 
-## 1. curve： 
+## 1. curve
 
-### curve format: "@curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
+#### curve format: "@curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
 
 &lt;argN&gt; has two kind: 
 
@@ -57,13 +57,18 @@ For example, if you're doing both of the two curve function above(example ① an
 
 You can write your rule like this: "@curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
-## 2. blend:
+## 2. blend
 
-###blend format: "@blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
+### 2.1 normal blend format: "@blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
+
+This function will scale the blending image to fit the dst image.
 
 Value for &lt;function&gt; should be:
 
 ```
+
+Tips: "[XXX]" means you can use XXX for short.
+
   mix
   dissolve [dsv];
 
@@ -99,11 +104,9 @@ Value for &lt;function&gt; should be:
 
   /// The three blend mode can not be found in the wiki.
 
-  // just add the src&dst
-  add
+  add // just add the src&dst
 
-  //src.rgb * (1.0 - dst.a) + dst.rgb
-  addrev
+  addrev //src.rgb * (1.0 - dst.a) + dst.rgb
 
   //mix(src.rgb, vec3(dot(src.rgb, vec3(0.299, 0.587, 0.114))), dst.a)
   //Note: dst.rgb is not used.
@@ -112,19 +115,16 @@ Value for &lt;function&gt; should be:
 
 The meaning of the blend modes can be seen at [blend mode wiki](https://en.wikipedia.org/wiki/Blend_modes)
 
-注: &#91;&#93; 中的表示该值的缩写，可以使用缩写代替原本过长的参数值。
+&lt;texture&gt; means the resource image name with postfix. e.g. "demo.png".
 
-&lt;texture&gt; 参数表示所用到的资源文件名，包含后缀! 
-
-注: 增强型用法(添加日期2016-1-5) &lt;texture&gt;参数可以直接为纹理id,width,height (使用中括号包起来， 以英文逗号隔开, 中间不能有任何空格, 例如: &#91;10,1024,768&#93; 表示使用10号纹理id, 10号纹理宽1024像素, 高768像素). 由于中括号不能在文件名中直接使用 所以此法不会与一般文件名产生冲突. 注意: 此用法不适于编辑器等使用, 供编程人员提供增强型功能!
-特别注意: 增强型用法中, 纹理id一旦填写错误, 与其他纹理id冲突, 极易造成整个app功能错误!
-
-&lt;intensity&gt;表示叠加强度(不透明度)，为(0, 100&#93; 之间的整数。
+&lt;intensity&gt; means blend intensity, range: (0, 100&#93;.
 
 例：使用资源图 src.jpg 进行叠加，强度为80%
 格式： "@blend overlay src.jpg 80" 或者 "@blend ol src.jpg 80"
 
-3. krblend方法参数解释： @krblend方法格式与blend方法一样。参见@blend方法。
+### 2.2 krblend
+
+方法参数解释： @krblend方法格式与blend方法一样。参见@blend方法。
  另, krblend所有参数以及用法均与blend方法一致。区别在于krblend方法进行纹理处理时，
  将固定纹理的比例以及对纹理进行等比例缩放以使最终覆盖全图。
 
