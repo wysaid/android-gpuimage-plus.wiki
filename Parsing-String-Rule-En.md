@@ -11,9 +11,9 @@ The characters between the 'method' and the next '@' will be passed to the paire
 
 The rule string looks like this: 
 
-"@ method0 &lt;args_for_method0&gt; @ method1 &lt;args_for_method1&gt; @ method2 &lt;args_for_method2&gt; ..."  
-
-&lt;args_for_method*&gt; represents for the additional arguments for the method*.
+>"@ method0 &lt;args_for_method0&gt; @ method1 &lt;args_for_method1&gt; @ method2 &lt;args_for_method2&gt; ..."
+>
+>&lt;args_for_method*&gt; represents for the additional arguments for the method*.
 
 ## 1. curve： 
 
