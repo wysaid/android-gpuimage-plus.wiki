@@ -64,43 +64,49 @@ You can write your rule like this: "@curve RGB(0,0) (100, 200) (255, 255) R(0,0)
 Value for &lt;function&gt; should be:
 
 ```
-	mix
-	dissolve [dsv];
+    mix
+    dissolve [dsv];
 
-	darken [dk]
-	multiply [mp]
-	colorburn [cb]
-	linearburn [lb]
-	darkercolor [dc]
+    darken [dk]
+    multiply [mp]
+    colorburn [cb]
+    linearburn [lb]
+    darkercolor [dc]
 
-	lighten [lt]
-	screen [sr]
-	colordodge [cd]
-	lineardodge [ld]
-	lightercolor [lc]
+    lighten [lt]
+    screen [sr]
+    colordodge [cd]
+    lineardodge [ld]
+    lightercolor [lc]
 
-	overlay [ol]
-	softlight [sl]
-	hardlight [hl]
-	vividlight [vvl]
-	linearlight [ll]
-	pinlight [pl]
-	hardmix [hm]
+    overlay [ol]
+    softlight [sl]
+    hardlight [hl]
+    vividlight [vvl]
+    linearlight [ll]
+    pinlight [pl]
+    hardmix [hm]
 
-	difference [dif]
-	exclude [ec]
-	subtract [sub]
-	divide [div]
+    difference [dif]
+    exclude [ec]
+    subtract [sub]
+    divide [div]
 
-	hue
-	saturation [sat]
-	color [cl]
-	luminosity [lum]
+    hue
+    saturation [sat]
+    color [cl]
+    luminosity [lum]
 
-/// The three blend mode can not be found in the wiki.
-	add   // just add the src&dst
-	addrev  // dst.rgb = src.rgb * (1.0 - dst.a) + dst.rgb;
-	colorbw  // dst.rgb = mix(src.rgb, vec3(dot(src.rgb, vec3(0.299, 0.587, 0.114))), dst.a); Note: dst.rgb is not used.
+    /// The three blend mode can not be found in the wiki.
+
+    // just add the src&dst
+    add
+
+    // dst.rgb = src.rgb * (1.0 - dst.a) + dst.rgb;
+    addrev
+
+    // dst.rgb = mix(src.rgb, vec3(dot(src.rgb, vec3(0.299, 0.587, 0.114))), dst.a); Note: dst.rgb is not used.
+    colorbw
 ```
 
 The meaning of the blend modes can be seen at (blend mode wiki)[https://en.wikipedia.org/wiki/Blend_modes]
@@ -202,10 +208,10 @@ lut (lookup table) 方法提供通用的lut滤镜解决方案, 格式: "@lookup 
 2: 二次增强，vignette本身不包含alpha通道（alpha通道为1）
 3: 二次增强，vignette本身以alpha通道形成渐变
 例："@vigblend ol 0 0 0 1 50 0.02 0.45 0.5 0.5 0"
-	"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 0",
-	"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 1",
-	"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 2",
-	"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 3",
+    "@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 0",
+    "@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 1",
+    "@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 2",
+    "@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 3",
 注：其他参数含义以及用法参考 pixblend 方法以及 vignette 方法。
 
 
