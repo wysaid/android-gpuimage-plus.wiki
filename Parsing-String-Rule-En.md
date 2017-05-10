@@ -49,7 +49,7 @@ The rule string is:
 "@curve R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
 ```
 
-   PS: if there are some continuous steps of curve-filter, you can combine them to one curve function. 
+   PS: if there are some continuous curve filters, you can combine them to one curve function. 
    
    This will reduce the processing time. 
    
