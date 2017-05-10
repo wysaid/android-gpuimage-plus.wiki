@@ -117,10 +117,18 @@ The meaning of the blend modes can be seen at [blend mode wiki](https://en.wikip
 
 &lt;texture&gt; means the resource image name with postfix. e.g. "demo.png".
 
-&lt;intensity&gt; means blend intensity, range: (0, 100&#93;.
+&lt;intensity&gt; means blend intensity. Range: (0, 100&#93;.
 
-例：使用资源图 src.jpg 进行叠加，强度为80%
-格式： "@blend overlay src.jpg 80" 或者 "@blend ol src.jpg 80"
+Example: 
+
+```
+To use the resource image "src.jpg" to do the overlay blending with intensity 80%:
+
+"@blend ol src.jpg 80"
+"@blend overlay src.jpg 80"
+
+Both of the above strings are OK.
+```
 
 ### 2.2 krblend
 
