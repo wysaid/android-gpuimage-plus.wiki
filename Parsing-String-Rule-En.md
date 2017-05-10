@@ -185,33 +185,34 @@ To do a 90% overlay blending with the color RGBA(255, 0, 0, 255):
 Values for  &lt;function&gt;:
 
 ```
-brightness (亮度): 后接一个参数 intensity, 范围 &#91;-1, 1&#93;
+brightness: 
+   followed by one value(intensity), range: [-1, 1]
 
 contrast (对比度): 后接一个参数 intensity, 范围 intensity &gt; 0, 当 intensity = 0 时为灰色图像, intensity = 1 时为无效果, intensity &gt; 1 时加强对比度.
 
 saturation (饱和度): 后接一个参数 intensity, 范围 intensity &gt; 0, 当 intensity = 0 时为黑白图像, intensity = 1 时为无效果， intensity &gt; 1 时加强饱和度
 
-monochrome (黑白): 后接六个参数, 范围 &#91;-2, 3&#93;, 与photoshop一致。参数顺序分别为: red, green, blue, cyan, magenta, yellow
+monochrome (黑白): 后接六个参数, 范围 [-2, 3], 与photoshop一致。参数顺序分别为: red, green, blue, cyan, magenta, yellow
 
-sharpen (锐化): 后接一个参数 intensity, 范围 &#91;0, 10&#93;, 当intensity为0时无效果
-blur (模糊): 后接一个参数 intensity, 范围 &#91;0, 1&#93;, 当 intensity 为0时无效果
+sharpen (锐化): 后接一个参数 intensity, 范围 [0, 10], 当intensity为0时无效果
+blur (模糊): 后接一个参数 intensity, 范围 [0, 1], 当 intensity 为0时无效果
 
-whitebalance (白平衡): 后接两个参数 temperature (范围：&#91;-1, 1&#93;, 0为无效果) 和 tint (范围: &#91;0, 5&#93;, 1 为无效果)
+whitebalance (白平衡): 后接两个参数 temperature (范围：[-1, 1], 0为无效果) 和 tint (范围: [0, 5], 1 为无效果)
 
-shadowhighlight&#91;shl&#93; (阴影&amp;高光): 后接两个参数 shadow(范围: &#91;-200, 100&#93;, 0为无效果) 和 highlight(范围: &#91;-100, 200&#93;, 0为无效果)
+shadowhighlight[shl]  (阴影&amp;高光): 后接两个参数 shadow(范围: [-200, 100], 0为无效果) 和 highlight(范围: [-100, 200], 0为无效果)
 
-hsv : 后接六个参数red, green, blue, magenta, yellow, cyan. 六个参数范围均为 &#91;-1, 1&#93;
-hsl : 后接三个参数hue, saturation, luminance， 三个参数范围均为 &#91;-1, 1&#93;
+hsv : 后接六个参数red, green, blue, magenta, yellow, cyan. 六个参数范围均为 [-1, 1]
+hsl : 后接三个参数hue, saturation, luminance， 三个参数范围均为 [-1, 1]
 
-level (色阶): 后接三个参数 dark, light, gamma, 范围均为&#91;0, 1&#93;, 其中 dark &lt; light
+level (色阶): 后接三个参数 dark, light, gamma, 范围均为[0, 1], 其中 dark &lt; light
 
-exposure (曝光) : 后接一个参数 intensity, 范围 &#91;-10, 10&#93;
+exposure (曝光) : 后接一个参数 intensity, 范围 [-10, 10]
 
-colorbalance (色彩平衡): 后接三个参数 redShift &#91;-1, 1&#93;, greenShift &#91;-1, 1&#93;, blueShift &#91;-1, 1&#93;. (添加日期: 2015-3-30)
+colorbalance (色彩平衡): 后接三个参数 redShift [-1, 1], greenShift [-1, 1], blueShift [-1, 1]. (添加日期: 2015-3-30)
 
 lut (lookup table) 方法提供通用的lut滤镜解决方案, 格式: "@lookup &lt;lut_image_name&gt;", lut_image_name 表示用于查找的图片文件名(参见demo).
 ```
-注: &#91;&#93; 中的表示该值的缩写，可以使用缩写代替原本过长的参数值。
+注: [] 中的表示该值的缩写，可以使用缩写代替原本过长的参数值。
 &lt;arg*&gt; 表示该方法所需的参数，具体范围请参考相关class。 &lt;arg*&gt;的个数与具体&lt;function&gt;有关，
 
 7. cvlomo方法参数解释： @cvlomo方法包含了子方法curve。格式 "@cvlomo &lt;vignetteStart&gt; &lt;vignetteEnd&gt; &lt;colorScaleLow&gt; &lt;colorScaleRange&gt; &lt;saturation&gt; &lt;curve&gt;"
