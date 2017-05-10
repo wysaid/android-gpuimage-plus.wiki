@@ -17,23 +17,24 @@ The rule string looks like this:
 
 ## 1. curve： 
 
-  ### curve format: "@curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
+### curve format: "@curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
 
-   &lt;argN&gt; has two kind: 
+&lt;argN&gt; has two kind: 
 
 ```
-① "RGB (x1,y1) (xn, yn)", range of xn and yn: [0, 255]
-
+① "RGB (x1,y1) (xn, yn)", 
 ② "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
+
+The range of the numbers should be [0, 255].
 ```
 
-   The R，G，B stands for the red, green and blue channel. The points after the channel are the control points of that channel.
+The R，G，B stands for the red, green and blue channel. The points after the channel are the control points of that channel.
 
-   There can be any spaces between each parameter.
+There can be any spaces between each parameter.
 
-   > The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools). 
+> The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools). 
 
-   Example: 
+Example: 
 
 ```
 ① To apply a curve-filter with control point (0, 0) (100, 200) (255, 255), 
@@ -43,7 +44,6 @@ The rule string is: "@curve RGB(0,0) (100, 200) (255, 255)".
 ② To apply a curve-filter with control point of 
 
       R channel (0, 0) (100, 150) (255, 255), 
-
       RGB channel (0, 0) (200, 150) (255, 255),
    
 The rule string is: 
