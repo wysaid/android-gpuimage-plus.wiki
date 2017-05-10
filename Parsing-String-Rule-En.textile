@@ -8,11 +8,14 @@ For example: "&#64; method" and "&#64;method" are both valid。There can be some
 
 ===============================   Rule   ====================================
 
-1. curve方法参数解释： &#64;curve方法格式为 "&#64;curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
-&lt;argN&gt; 的格式有两种： "RGB (x1,y1) (xn, yn)", xn和yn分别表示0~255之间的数字
-或者 "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
-其中R，G，B分别表示对应通道，后面跟的点即为该通道下的点。
-括号与参数之间可以有空格也可以没有。括号中的x与y之间可以使用任意间隔符如空格，逗号等.
+1. curve： 
+   curve Format "&#64;curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
+   &lt;argN&gt; has two kind: 
+       ① "RGB (x1,y1) (xn, yn)", range of xn and yn: [0, 255]
+       ② "R (rx1,ry1) ... (rxn, ryn) G (gx1,gy1) ... (gxn,gyn) B (bx1,by1)...(bxn,byn)"
+   The R，G，B stands for the red, green and blue channel. The points after the channel are the control points of that channel.
+   There can be any spaces between each parameter.
+   The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools). 
 
 例： 
 曲线A: RGB 通道调整点为 (0, 0) (100, 200) (255, 255)
