@@ -8,7 +8,7 @@ For example: "&#64; method" and "&#64;method" are both valid。There can be some
 
 The rule string looks like this: "&#64; method0 &lt;args_for_method0&gt; &#64; method1 &lt;args_for_method1&gt; &#64; method2 &lt;args_for_method2&gt; ..."  &lt;args_for_method*&gt; represents for the additional arguments for the method*.
 
-===============================   Rule   ====================================
+===============   Rule   ===============
 
 1. curve： 
    curve format "&#64;curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
