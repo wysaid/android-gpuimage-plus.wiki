@@ -6,6 +6,8 @@ EffectString rule:
 Each step should start with '&#64;'，and followed by the function name. There can be any spaces between them.
 For example: "&#64; method" and "&#64;method" are both valid。There can be some characters after the 'method' separated by spaces. The characters after the 'method' and before the next '&#64;' will be passed to the paired parser.
 
+The rule string looks like this: "&#64; method0 &lt;args_for_method0&gt; &#64; method1 &lt;args_for_method1&gt; &#64; method2 &lt;args_for_method2&gt; ..."
+
 ===============================   Rule   ====================================
 
 1. curve： 
@@ -17,14 +19,15 @@ For example: "&#64; method" and "&#64;method" are both valid。There can be some
    There can be any spaces between each parameter.
    The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools). 
 
-例： 
-曲线A: RGB 通道调整点为 (0, 0) (100, 200) (255, 255)
-格式： "&#64;curve RGB(0,0) (100, 200) (255, 255)"
+   Example: 
 
-曲线B: R通道(0, 0) (50, 25) (255, 255),
-G通道(0, 0) (100, 150) (255, 255),
-RGB通道(0, 0) (200, 150) (255, 255)
-格式： "&#64;curve R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)". PS(WangYang):为了简化我们的工作，我编写了曲线格式生成工具。请到tool目录下获取。
+   ① To apply a curve-filter with control point (0, 0) (100, 200) (255, 255), 
+   the rule string is: "&#64;curve RGB(0,0) (100, 200) (255, 255)".
+
+   ② To apply a curve-filter with control point of R channel (0, 0) (100, 150) (255, 255), RGB channel (0, 0) (200, 150) (255, 255),
+   the rule string is: "&#64;curve R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
+
+   PS: if there are some continuous steps of curve-filter, you can combine them to one curve function. This will reduce the processing time. For example, if you're doing both of the two curve function above(example ① and ②) continuously, you can write your rule like this: "&#64;curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
 注： 当有连续多次curve调整时，可只写一次"&#64;curve"，以上面的例子为例，如果曲线A，B中间没有其他操作，那么可以将A，B连接为一条curve指令，这将节省开销加快程序执行速度。
 例: "&#64;curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)" (与上例先后执行曲线A，曲线B结果相同)
