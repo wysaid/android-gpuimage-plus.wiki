@@ -4,11 +4,16 @@
 # EffectString rule:
 
 Each step should start with '&#64;'，and followed by the function name. There can be any spaces between them.
-For example: "&#64; method" and "&#64;method" are both valid。There can be some characters after the 'method' separated by spaces. The characters after the 'method' and before the next '&#64;' will be passed to the paired parser.
 
-The rule string looks like this: "&#64; method0 &lt;args_for_method0&gt; &#64; method1 &lt;args_for_method1&gt; &#64; method2 &lt;args_for_method2&gt; ..."  &lt;args_for_method*&gt; represents for the additional arguments for the method*.
+For example: "&#64; method" and "&#64;method" are both valid。There can be some characters after the 'method' separated by spaces. 
 
-===============   Rule   ===============
+The characters after the 'method' and before the next '&#64;' will be passed to the paired parser.
+
+The rule string looks like this: 
+
+"&#64; method0 &lt;args_for_method0&gt; &#64; method1 &lt;args_for_method1&gt; &#64; method2 &lt;args_for_method2&gt; ..."  
+
+&lt;args_for_method*&gt; represents for the additional arguments for the method*.
 
 ## 1. curve： 
    curve format "&#64;curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
