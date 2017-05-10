@@ -5,19 +5,19 @@
 
 Each step should start with '@'，and followed by the function name. There can be any spaces between them.
 
-For example: "&#64; method" and "&#64;method" are both valid。There can be some characters after the 'method' separated by spaces. 
+For example: "@ method" and "@method" are both valid。There can be some characters after the 'method' separated by spaces. 
 
-The characters between the 'method' and the next '&#64;' will be passed to the paired parser.
+The characters between the 'method' and the next '@' will be passed to the paired parser.
 
 The rule string looks like this: 
 
-"&#64; method0 &lt;args_for_method0&gt; &#64; method1 &lt;args_for_method1&gt; &#64; method2 &lt;args_for_method2&gt; ..."  
+"@ method0 &lt;args_for_method0&gt; @ method1 &lt;args_for_method1&gt; @ method2 &lt;args_for_method2&gt; ..."  
 
 &lt;args_for_method*&gt; represents for the additional arguments for the method*.
 
 ## 1. curve： 
 
-  ### curve format: "&#64;curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
+  ### curve format: "@curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
 
    &lt;argN&gt; has two kind: 
 
@@ -38,7 +38,7 @@ The rule string looks like this:
 ```
 ① To apply a curve-filter with control point (0, 0) (100, 200) (255, 255), 
 
-The rule string is: "&#64;curve RGB(0,0) (100, 200) (255, 255)".
+The rule string is: "@curve RGB(0,0) (100, 200) (255, 255)".
 
 ② To apply a curve-filter with control point of 
 
@@ -57,10 +57,10 @@ The rule string is:
    
    For example, if you're doing both of the two curve function above(example ① and ②) continuously, 
    
-   You can write your rule like this: "&#64;curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
+   You can write your rule like this: "@curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
 ## 2. blend:
-   blend format: "&#64;blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
+   blend format: "@blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
 
    value for &lt;function&gt;
 
@@ -111,23 +111,23 @@ The rule string is:
 &lt;intensity&gt;表示叠加强度(不透明度)，为(0, 100&#93; 之间的整数。
 
 例：使用资源图 src.jpg 进行叠加，强度为80%
-格式： "&#64;blend overlay src.jpg 80" 或者 "&#64;blend ol src.jpg 80"
+格式： "@blend overlay src.jpg 80" 或者 "@blend ol src.jpg 80"
 
-3. krblend方法参数解释： &#64;krblend方法格式与blend方法一样。参见&#64;blend方法。
+3. krblend方法参数解释： @krblend方法格式与blend方法一样。参见@blend方法。
  另, krblend所有参数以及用法均与blend方法一致。区别在于krblend方法进行纹理处理时，
  将固定纹理的比例以及对纹理进行等比例缩放以使最终覆盖全图。
 
-4. pixblend方法参数解释： &#64;pixblend方法格式为 "&#64;pixblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt;"
+4. pixblend方法参数解释： @pixblend方法格式为 "@pixblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt;"
 &lt;function&gt;参数与blend方法相同，请直接参考blend方法。
 &lt;intensity&gt;参数含义与blend方法相同，请直接参考blend方法。
 &lt;color&gt;参数包含四个浮点数，分别表示这个颜色的r,g,b,a，取值范围为 &#91;0, 1&#93; 或者 &#91;0, 255&#93;
 例: 使用纯红色进行叠加，强度为90%
-格式： "&#64;pixblend overlay 1 0 0 0 90"  --&gt;注意，中间的颜色值可以写为小数。当alpha值大于1时，所有颜色参数值域范围将被认为是&#91;0, 255&#93; 否则被认为是&#91;0, 1&#93;
+格式： "@pixblend overlay 1 0 0 0 90"  --&gt;注意，中间的颜色值可以写为小数。当alpha值大于1时，所有颜色参数值域范围将被认为是&#91;0, 255&#93; 否则被认为是&#91;0, 1&#93;
 
-5. selfblend方法参数解释： &#64;selfblend方法格式为 "&#64;selfblend &lt;function&gt; &lt;intensity&gt;"
+5. selfblend方法参数解释： @selfblend方法格式为 "@selfblend &lt;function&gt; &lt;intensity&gt;"
 注： 此方法中对应的参数与blend方法相同，区别在于没有&lt;texture&gt;参数。本方法将使用待处理图片自身颜色进行混合。
 
-6. adjust方法参数解释： &#64;adjust方法格式为 "&#64;adjust &lt;function&gt; &lt;arg1&gt;...&lt;argN&gt;"
+6. adjust方法参数解释： @adjust方法格式为 "@adjust &lt;function&gt; &lt;arg1&gt;...&lt;argN&gt;"
 &lt;function&gt;值目前有
 brightness (亮度): 后接一个参数 intensity, 范围 &#91;-1, 1&#93;
 
@@ -153,61 +153,61 @@ exposure (曝光) : 后接一个参数 intensity, 范围 &#91;-10, 10&#93;
 
 colorbalance (色彩平衡): 后接三个参数 redShift &#91;-1, 1&#93;, greenShift &#91;-1, 1&#93;, blueShift &#91;-1, 1&#93;. (添加日期: 2015-3-30)
 
-lut (lookup table) 方法提供通用的lut滤镜解决方案, 格式: "&#64;lookup &lt;lut_image_name&gt;", lut_image_name 表示用于查找的图片文件名(参见demo).
+lut (lookup table) 方法提供通用的lut滤镜解决方案, 格式: "@lookup &lt;lut_image_name&gt;", lut_image_name 表示用于查找的图片文件名(参见demo).
 
 注: &#91;&#93; 中的表示该值的缩写，可以使用缩写代替原本过长的参数值。
 &lt;arg*&gt; 表示该方法所需的参数，具体范围请参考相关class。 &lt;arg*&gt;的个数与具体&lt;function&gt;有关，
 
-7. cvlomo方法参数解释： &#64;cvlomo方法包含了子方法curve。格式 "&#64;cvlomo &lt;vignetteStart&gt; &lt;vignetteEnd&gt; &lt;colorScaleLow&gt; &lt;colorScaleRange&gt; &lt;saturation&gt; &lt;curve&gt;"
+7. cvlomo方法参数解释： @cvlomo方法包含了子方法curve。格式 "@cvlomo &lt;vignetteStart&gt; &lt;vignetteEnd&gt; &lt;colorScaleLow&gt; &lt;colorScaleRange&gt; &lt;saturation&gt; &lt;curve&gt;"
 &lt;vignetteStart&gt;和&lt;vignetteEnd&gt;均为大于0的小数，一般小于1。
 &lt;colorScaleLow&gt; &lt;colorScaleRange&gt; 均为大于0的小数，一般小于1。 用于调整图像
 &lt;saturation&gt; 0~1之间的小数， 设置图像饱和度。
-参数&lt;curve&gt; 为一个完整的curve方法，但是不添加&#64;curve 标记。
-例： "&#64;cvlomo 0.2 0.8 0.1 0.2 1 RGB(0, 0) (255, 255)"
+参数&lt;curve&gt; 为一个完整的curve方法，但是不添加@curve 标记。
+例： "@cvlomo 0.2 0.8 0.1 0.2 1 RGB(0, 0) (255, 255)"
 
-8. colorscale方法参数解释: &#64;colorscale方法格式为 "&#64;colorscale &lt;low&gt; &lt;range&gt; &lt;saturation&gt;"
+8. colorscale方法参数解释: @colorscale方法格式为 "@colorscale &lt;low&gt; &lt;range&gt; &lt;saturation&gt;"
 注: colorscale方法需要进行CPU计算，较影响速度。
 
-9. vignette 方法参数解释： &#64;vignette方法格式为 "&#64;vignette &lt;low&gt; &lt;range&gt; &lt;centerX&gt; &lt;centerY&gt;
+9. vignette 方法参数解释： @vignette方法格式为 "@vignette &lt;low&gt; &lt;range&gt; &lt;centerX&gt; &lt;centerY&gt;
 注: 其中low和range是必须选项，centerX和centerY是可选项，若不填，则默认为0.5。 centerX和centerY必须同时存在才生效。
-例： "&#64;vignette 0.1 0.9" , "&#64;vignette 0.1 0.9 0.5 0.5" 
+例： "@vignette 0.1 0.9" , "@vignette 0.1 0.9 0.5 0.5" 
 
-10. colormul 方法参数解释： &#64;colormul方法格式为 "&#64;colormul &lt;function&gt; &lt;arg1&gt; ...&lt;argN&gt;"
+10. colormul 方法参数解释： @colormul方法格式为 "@colormul &lt;function&gt; &lt;arg1&gt; ...&lt;argN&gt;"
 参数&lt;function&gt;值目前有 "flt", "vec" 和 "mat"。
 当&lt;function&gt;为flt时， 后面跟一个参数 &lt;arg&gt;，将对所有像素执行乘法.
 当&lt;function&gt;为vec时，后面跟三个参数&lt;arg1&gt; &lt;arg2&gt; &lt;arg3&gt;，将对所有像素分别执行rgb分量各自相乘。
 当&lt;function&gt;为mat时，后面跟九个参数&lt;arg1&gt;...&lt;argN&gt;，将对所有像素分别执行矩阵的rgb分量进行矩阵乘法。
 
-11. special方法参数解释: &#64;special方法格式为 "&#64;special &lt;N&gt;"
+11. special方法参数解释: @special方法格式为 "@special &lt;N&gt;"
 其中参数&lt;N&gt; 为该特效的编号。
 此类用于处理所有不具备通用性的特效。直接重新编写一个processor以解决。
 
-12. lomo方法参数解释：格式 "&#64;lomo &lt;vignetteStart&gt; &lt;vignetteEnd&gt; &lt;colorScaleLow&gt; &lt;colorScaleRange&gt; &lt;saturation&gt; &lt;isLinear&gt;"
+12. lomo方法参数解释：格式 "@lomo &lt;vignetteStart&gt; &lt;vignetteEnd&gt; &lt;colorScaleLow&gt; &lt;colorScaleRange&gt; &lt;saturation&gt; &lt;isLinear&gt;"
 &lt;vignetteStart&gt;和&lt;vignetteEnd&gt;均为大于0的小数，一般小于1。
 &lt;colorScaleLow&gt; &lt;colorScaleRange&gt; 均为大于0的小数，一般小于1。 用于调整图像
 &lt;saturation&gt; 0~1之间的小数， 设置图像饱和度。
 &lt;isLinear&gt; 0或1， 设置所使用的vignette方法是否为线性增长，不写此参数则默认为0
-例： "&#64;lomo 0.2 0.8 0.1 0.2 1 0"
+例： "@lomo 0.2 0.8 0.1 0.2 1 0"
 
 ======编号13 以前使用到的特效依赖库版本： 0.2.1.x =========
 
-13. vigblend 方法参数解释: &#64;vigblend方法格式为 "&#64;vigblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt; &lt;low&gt; &lt;range&gt; &lt;centerX&gt; &lt;centerY&gt; &#91;kind&#93;"
+13. vigblend 方法参数解释: @vigblend方法格式为 "@vigblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt; &lt;low&gt; &lt;range&gt; &lt;centerX&gt; &lt;centerY&gt; &#91;kind&#93;"
 &#91;isLinear&#93; 参数为可选参数, 默认为0
 0: 线性增强，vignette本身不包含alpha通道（alpha通道为1）
 1: 线性增强，vignette本身以alpha通道形成渐变
 2: 二次增强，vignette本身不包含alpha通道（alpha通道为1）
 3: 二次增强，vignette本身以alpha通道形成渐变
-例："&#64;vigblend ol 0 0 0 1 50 0.02 0.45 0.5 0.5 0"
-	"&#64;vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 0",
-	"&#64;vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 1",
-	"&#64;vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 2",
-	"&#64;vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 3",
+例："@vigblend ol 0 0 0 1 50 0.02 0.45 0.5 0.5 0"
+	"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 0",
+	"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 1",
+	"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 2",
+	"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 3",
 注：其他参数含义以及用法参考 pixblend 方法以及 vignette 方法。
 
 
 ======↑此注释以上编号使用的特效库依赖版本 0.3.2.1
 
-14. selcolor (selective color) 方法参数解释: &#64;selcolor方法格式："&#64;selcolor &lt;color1&gt; &lt;colorargs1&gt; ...&lt;colorN&gt; &lt;colorargsN&gt;"
+14. selcolor (selective color) 方法参数解释: @selcolor方法格式："@selcolor &lt;color1&gt; &lt;colorargs1&gt; ...&lt;colorN&gt; &lt;colorargsN&gt;"
 其中&lt;colorN&gt;为选择的颜色， 有效参数包括：
 red, green, blue, cyan, magenta, yellow, white, gray, black.
 
@@ -217,7 +217,7 @@ red, green, blue, cyan, magenta, yellow, white, gray, black.
 
 ======↑新增加 2014-11-12
 
-15. style 方法参数解释: &#64;style 方法格式为 "&#64;style &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
+15. style 方法参数解释: @style 方法格式为 "@style &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
 &lt;function&gt;值目前有
 
 crosshatch (交叉阴影): 后接两个参数 spacing 范围&#91;0, 0.1&#93; 和 lineWidth 范围(0, 0.01&#93;
@@ -242,7 +242,7 @@ mid (中值) 暂无参数
 
 ======↑新增加 2015-2-5
 
-16. beautify 方法参数解释: &#64;beautify 方法格式为 "&#64;beautify &lt;function&gt; &lt;arg1&gt;...&lt;argN&gt;"
+16. beautify 方法参数解释: @beautify 方法格式为 "@beautify &lt;function&gt; &lt;arg1&gt;...&lt;argN&gt;"
 
 &lt;function&gt;值 目前有
 
@@ -251,7 +251,7 @@ bilateral (双边滤波): 后接 三个参数 模糊半径(blurScale) 范围&#91
 
 face (美颜): 后接一个或三个参数 美颜强度(intensity) 范围 (0, 1&#93;, 为0无效果, 相片宽(width), 相片高(height)
 其中 相片宽高不填的情况下默认 720x1280
-例: "&#64;beautify face 1 720 1280"
+例: "@beautify face 1 720 1280"
 
 ======↑新增加 2015-3-19
 
@@ -261,7 +261,7 @@ face (美颜): 后接一个或三个参数 美颜强度(intensity) 范围 (0, 1&
 ======↑新增加 2015-8-7
 
 18. blur 方法参数解释
-   新增以 &#64;blur 方法， 专门提供各类模糊算法, 格式: "&#64;blur &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
+   新增以 @blur 方法， 专门提供各类模糊算法, 格式: "@blur &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
 
 &lt;function&gt;值目前有
 
@@ -271,7 +271,7 @@ lerp (lerp blur): 后接两个个参数 模糊级别&#91;0, 1&#93;, 模糊基数
 ======↑新增加 2015-8-8
 
 19. dynamic 方法参数解释
-   新增 &#64;dynamic 方法， 专门提供各种动态滤镜效果， 格式: "&#64;dynamic &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
+   新增 @dynamic 方法， 专门提供各种动态滤镜效果， 格式: "@dynamic &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
    注意: 特效编辑器不提供 dynamic 方法的编辑
 
 wave (动态波纹, 2015-11-18加入) 后接1,3,或4个参数
@@ -283,4 +283,4 @@ wave (动态波纹, 2015-11-18加入) 后接1,3,或4个参数
 
 ======↑新增加 2015-11-18
 
-20. motionFlow (动作延迟, 可缩写mf) 后接2个参数: "&#64;dynamic mf &lt;totalFrames&gt; &lt;frameDelay&gt;"
+20. motionFlow (动作延迟, 可缩写mf) 后接2个参数: "@dynamic mf &lt;totalFrames&gt; &lt;frameDelay&gt;"
