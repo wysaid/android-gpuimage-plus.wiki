@@ -1,7 +1,7 @@
 
-All filters can be done by the filter effect rule string. (Editor: https://github.com/wysaid/cge-tools )
+### All filters can be done by the filter effect rule string. (Editor: https://github.com/wysaid/cge-tools )
 
-EffectString rule:
+# EffectString rule:
 
 Each step should start with '&#64;'，and followed by the function name. There can be any spaces between them.
 For example: "&#64; method" and "&#64;method" are both valid。There can be some characters after the 'method' separated by spaces. The characters after the 'method' and before the next '&#64;' will be passed to the paired parser.
@@ -10,7 +10,7 @@ The rule string looks like this: "&#64; method0 &lt;args_for_method0&gt; &#64; m
 
 ===============   Rule   ===============
 
-1. curve： 
+## 1. curve： 
    curve format "&#64;curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
    &lt;argN&gt; has two kind: 
        ① "RGB (x1,y1) (xn, yn)", range of xn and yn: [0, 255]
@@ -29,7 +29,7 @@ The rule string looks like this: "&#64; method0 &lt;args_for_method0&gt; &#64; m
 
    PS: if there are some continuous steps of curve-filter, you can combine them to one curve function. This will reduce the processing time. For example, if you're doing both of the two curve function above(example ① and ②) continuously, you can write your rule like this: "&#64;curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
-2. blend:
+## 2. blend:
    blend format: "&#64;blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
 
    value for &lt;function&gt;
