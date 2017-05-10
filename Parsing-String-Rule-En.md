@@ -32,20 +32,14 @@ The rule string looks like this:
    ###The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools). 
 
    > Example: 
-
    > ① To apply a curve-filter with control point (0, 0) (100, 200) (255, 255), 
    the rule string is: "&#64;curve RGB(0,0) (100, 200) (255, 255)".
-
    > ② To apply a curve-filter with control point of R channel (0, 0) (100, 150) (255, 255), RGB channel (0, 0) (200, 150) (255, 255),
    > the rule string is: "&#64;curve R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
-
    > PS: if there are some continuous steps of curve-filter, you can combine them to one curve function. 
-
    > This will reduce the processing time. 
-
    > For example, if you're doing both of the two curve function above(example ① and ②) continuously, 
-
-   > you can write your rule like this: "&#64;curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
+   > You can write your rule like this: "&#64;curve RGB(0,0) (100, 200) (255, 255) R(0,0) (50, 25) (255, 255) G(0, 0) (100,150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
 ## 2. blend:
    blend format: "&#64;blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
