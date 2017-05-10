@@ -64,49 +64,50 @@ You can write your rule like this: "@curve RGB(0,0) (100, 200) (255, 255) R(0,0)
 Value for &lt;function&gt; should be:
 
 ```
-    mix
-    dissolve [dsv];
+  mix
+  dissolve [dsv];
 
-    darken [dk]
-    multiply [mp]
-    colorburn [cb]
-    linearburn [lb]
-    darkercolor [dc]
+  darken [dk]
+  multiply [mp]
+  colorburn [cb]
+  linearburn [lb]
+  darkercolor [dc]
 
-    lighten [lt]
-    screen [sr]
-    colordodge [cd]
-    lineardodge [ld]
-    lightercolor [lc]
+  lighten [lt]
+  screen [sr]
+  colordodge [cd]
+  lineardodge [ld]
+  lightercolor [lc]
 
-    overlay [ol]
-    softlight [sl]
-    hardlight [hl]
-    vividlight [vvl]
-    linearlight [ll]
-    pinlight [pl]
-    hardmix [hm]
+  overlay [ol]
+  softlight [sl]
+  hardlight [hl]
+  vividlight [vvl]
+  linearlight [ll]
+  pinlight [pl]
+  hardmix [hm]
 
-    difference [dif]
-    exclude [ec]
-    subtract [sub]
-    divide [div]
+  difference [dif]
+  exclude [ec]
+  subtract [sub]
+  divide [div]
 
-    hue
-    saturation [sat]
-    color [cl]
-    luminosity [lum]
+  hue
+  saturation [sat]
+  color [cl]
+  luminosity [lum]
 
-    /// The three blend mode can not be found in the wiki.
+  /// The three blend mode can not be found in the wiki.
 
-    // just add the src&dst
-    add
+  // just add the src&dst
+  add
 
-    // dst.rgb = src.rgb * (1.0 - dst.a) + dst.rgb;
-    addrev
+  //src.rgb * (1.0 - dst.a) + dst.rgb
+  addrev
 
-    // dst.rgb = mix(src.rgb, vec3(dot(src.rgb, vec3(0.299, 0.587, 0.114))), dst.a); Note: dst.rgb is not used.
-    colorbw
+  //mix(src.rgb, vec3(dot(src.rgb, vec3(0.299, 0.587, 0.114))), dst.a)
+  //Note: dst.rgb is not used.
+  colorbw
 ```
 
 The meaning of the blend modes can be seen at (blend mode wiki)[https://en.wikipedia.org/wiki/Blend_modes]
