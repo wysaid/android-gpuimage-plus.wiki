@@ -372,8 +372,32 @@ It contains four float values: (Range: &#91;-1, 1&#93;)
 e.g.
 >"@selcolor red(0, -74, 0, 0) green(0, 0, 18, 0) blue(0, 100, 0, 0) yellow(-100, 100, 100, -100) white(0, 0, 62, 0) "
 
+## 7. style
 
-# not finished...
+### style format: "@style &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
+
+Values for &lt;function&gt;
+```
+
+```
+
+
+## 8. beautify
+
+## 9. blur
+
+## 10. dynamic
+
+
+# not finished... 
+
+
+
+
+
+
+
+
 
 
 
