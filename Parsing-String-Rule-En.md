@@ -177,6 +177,33 @@ To do a 90% overlay blending with the color RGBA(255, 0, 0, 255):
 
 "selfblend" will blend with the origin image.
 
+### 2.5 vigblend
+
+#### vigblend format: "@vigblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt; 
+&lt;low&gt; &lt;range&gt; &lt;centerX&gt; &lt;centerY&gt; [isLinear]"
+
+&lt;function&gt; &lt;color&gt; &lt;intensity&gt; is the same to [pixblend](#23-pixblend)
+
+Values for [isLinear]: (Not necessary, default 0)
+```
+0: linear vignette without alpha blending.
+1: linear vignette with alpha blending.
+2: bilinear vignette without alpha blending.
+3. bilinear vignette with alpha blending.
+```
+
+e.g.
+
+```
+"@vigblend ol 0 0 0 1 50 0.02 0.45 0.5 0.5 0"
+"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 0",
+"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 1",
+"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 2",
+"@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 3",
+```
+
+>The best way to know about this filter is using [cge-tools](https://github.com/wysaid/cge-tools).
+
 ## 3. adjust
 
 ### adjust format: "@adjust &lt;function&gt; &lt;arg1&gt;...&lt;argN&gt;"
@@ -323,15 +350,28 @@ The all pixels of the origin image will be multiplied by the 3x3 mat.
   This is a useful function.
 
   One more example:
-
   “@colormul mat 0 1 0 1 0 0 0 0 1 ” (swap the red and the green channel)
 
 ```
 
-参数&lt;function&gt;值目前有 "flt", "vec" 和 "mat"。
-当&lt;function&gt;为flt时， 后面跟一个参数 &lt;arg&gt;，将对所有像素执行乘法.
-当&lt;function&gt;为vec时，后面跟三个参数&lt;arg1&gt; &lt;arg2&gt; &lt;arg3&gt;，将对所有像素分别执行rgb分量各自相乘。
-当&lt;function&gt;为mat时，后面跟九个参数&lt;arg1&gt;...&lt;argN&gt;，将对所有像素分别执行矩阵的rgb分量进行矩阵乘法。
+## 6. selcolor 
+
+### selcolor format: "@selcolor &lt;color1&gt; &lt;colorargs1&gt; ...&lt;colorN&gt; &lt;colorargsN&gt;"
+
+It's just like the "selective color" function in Photoshop.
+
+Values for &lt;color1&gt;:
+```
+red, green, blue, cyan, magenta, yellow, white, gray, black.
+```
+
+&lt;colorargsN&gt; stands for the shifting of the specified color.
+It contains four float values: (Range: &#91;-1, 1&#93;)
+>cyan, megenta, yellow, black
+
+e.g.
+>"@selcolor red(0, -74, 0, 0) green(0, 0, 18, 0) blue(0, 100, 0, 0) yellow(-100, 100, 100, -100) white(0, 0, 62, 0) "
+
 
 # not finished...
 
