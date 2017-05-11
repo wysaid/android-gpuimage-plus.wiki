@@ -360,7 +360,7 @@ The all pixels of the origin image will be multiplied by the 3x3 mat.
 
 It's just like the "selective color" function in Photoshop.
 
-Values for &lt;color1&gt;:
+Values for &lt;colorN&gt;:
 ```
 red, green, blue, cyan, magenta, yellow, white, gray, black.
 ```
