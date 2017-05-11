@@ -283,4 +283,17 @@ lut: (tips: lookup table)
   It's a usefull function, you can see it in the demo(both Andoird&iOS).
 ```
 
+## 4. vignette
+
+### vignette format: "@vignette &lt;low&gt; &lt;range&gt; &lt;centerX&gt; &lt;centerY&gt;"
+
+Note: &lt;centerX&gt; &lt;centerY&gt; is not necessary. (Default 0.5)
+
+e.g. "@vignette 0.1 0.9" , "@vignette 0.1 0.9 0.5 0.5" 
+
+
 # not finished...
+
+
+
+
