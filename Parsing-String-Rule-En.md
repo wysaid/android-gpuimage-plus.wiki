@@ -291,6 +291,47 @@ Note: &lt;centerX&gt; &lt;centerY&gt; is not necessary. (Default 0.5)
 
 e.g. "@vignette 0.1 0.9" , "@vignette 0.1 0.9 0.5 0.5" 
 
+## 5. colormul
+
+### colormul format: "@colormul &lt;function&gt; &lt;arg1&gt; ...&lt;argN&gt;"
+
+Values for &lt;function&gt;
+```
+① flt
+e.g. "@colormul flt 1.5"
+The all pixels of the origin image will be multiplied by 1.5. 
+  dst.rgb = src.rgb * 1.5; 
+  dst.a = src.a;
+
+② vec
+e.g. "@colormul vec 0.2 1.5 0.3"
+The all pixels of the origin image will be multiplied by vec(0.2, 1.5, 0.3).
+  dst.rgb = src.rgb * vec(0.2, 1.5, 0.3);
+  dst.a = src.a;
+
+  With this function, you can handle the image's channel directly.
+  A simple pure red filter can be this: "@colormul vec 1 0 0".
+  And it's faster than "@curve G (0, 0), (255, 0) B (0, 0), (255, 0)".
+
+③ mat
+e.g. "@colormul mat 0.299 0.587 0.114 0.299 0.587 0.114 0.299 0.587 0.114 "
+The all pixels of the origin image will be multiplied by the 3x3 mat.
+  dst.rgb = src.rgb * mat3(0.299, 0.587, 0.114,
+                          0.299, 0.587, 0.114,
+                          0.299, 0.587, 0.114);
+  The example shows a monochrome effect.
+  This is a useful function.
+
+  One more example:
+
+  “@colormul mat 0 1 0 1 0 0 0 0 1 ” (swap the red and the green channel)
+
+```
+
+参数&lt;function&gt;值目前有 "flt", "vec" 和 "mat"。
+当&lt;function&gt;为flt时， 后面跟一个参数 &lt;arg&gt;，将对所有像素执行乘法.
+当&lt;function&gt;为vec时，后面跟三个参数&lt;arg1&gt; &lt;arg2&gt; &lt;arg3&gt;，将对所有像素分别执行rgb分量各自相乘。
+当&lt;function&gt;为mat时，后面跟九个参数&lt;arg1&gt;...&lt;argN&gt;，将对所有像素分别执行矩阵的rgb分量进行矩阵乘法。
 
 # not finished...
 
