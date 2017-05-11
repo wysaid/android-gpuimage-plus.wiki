@@ -150,7 +150,7 @@ lut (lookup table) 方法提供通用的lut滤镜解决方案, 格式: "&#64;loo
 
 11. special方法参数解释: &#64;special方法格式为 "&#64;special &lt;N&gt;"
 其中参数&lt;N&gt; 为该特效的编号。
-此类用于处理所有不具备通用性的特效。直接重新编写一个processor以解决。
+此类用于处理所有不具备通用性的特效。直接重新编写代码以解决。
 
 12. lomo方法参数解释：格式 "&#64;lomo &lt;vignetteStart&gt; &lt;vignetteEnd&gt; &lt;colorScaleLow&gt; &lt;colorScaleRange&gt; &lt;saturation&gt; &lt;isLinear&gt;"
 &lt;vignetteStart&gt;和&lt;vignetteEnd&gt;均为大于0的小数，一般小于1。
