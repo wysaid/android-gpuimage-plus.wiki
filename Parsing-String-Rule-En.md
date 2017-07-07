@@ -222,7 +222,7 @@ contrast:
   Param num: 1 (intensity), range: intensity > 0.
   
   If 0 < intensity < 1, the result's contrast is lower than the origin.
-  If intensity = 0, the result is the same to the origin.
+  If intensity = 1, the result is the same to the origin.
   if intensity > 1, the result's contrast is higher than the origin.
 
   e.g. "@adjust contrast 2"
