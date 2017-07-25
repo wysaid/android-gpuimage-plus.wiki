@@ -304,7 +304,7 @@ colorbalance:
 lut: (tips: lookup table)
   Param num 1 (lookup table resource name)
 
-  e.g. "@lookup lookup.png" 
+  e.g. "@adjust lut lookup.png" 
 
   Note: lookup.png should be a 512x512 lookup table image file.
   It's a usefull function, you can see it in the demo(both Andoird&iOS).
