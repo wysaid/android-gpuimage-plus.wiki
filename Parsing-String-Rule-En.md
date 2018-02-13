@@ -165,7 +165,7 @@ Example:
 ```
 To do a 90% overlay blending with the color RGBA(255, 0, 0, 255):
 
-"@pixblend overlay 1 0 0 255 90"
+"@pixblend overlay 1 0 0 1 90"
 "@pixblend overlay 255 0 0 255 90"
 ```
 
