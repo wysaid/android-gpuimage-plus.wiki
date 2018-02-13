@@ -76,7 +76,7 @@ Values for `function` should be:
 Tips: "AAA [BBB]" means BBB is short for AAA.
 
   mix
-  dissolve [dsv];
+  dissolve [dsv]
 
   darken [dk]
   multiply [mp]
@@ -123,7 +123,7 @@ The meaning of the blend modes can be found at [blend mode wiki](https://en.wiki
 
 `texture` means the resource image name with postfix. e.g. "demo.png".
 
-`intensity` means blend intensity. Range: (0, 100&#93;.
+`intensity` means blend intensity. Range: `(0, 100]`.
 
 Example:
 
@@ -155,7 +155,7 @@ Please see the demo for more details.
 
 `function` `intensity` are the same to [normal blend](#21-normal-blend)
 
-`color` includes four float numbers, standing for a color's four channels(r, g, b, a). Range: &#91;0, 1&#93; or &#91;0, 255&#93;
+`color` includes four float numbers, standing for a color's four channels(r, g, b, a). Range: `[0, 1]` or `[0, 255]`
 
 Note: if the alpha of the provided color is bigger than 1.0, the four channels of the color will be divided by 255.0.
 So the color RGBA(255, 0, 0, 255) is the same to RGBA(1, 0, 0, 1).
@@ -366,7 +366,7 @@ red, green, blue, cyan, magenta, yellow, white, gray, black.
 ```
 
 `colorargsN` stands for the shifting of the specified color.
-It contains four float values: (Range: &#91;-1, 1&#93;)
+It contains four float values: (Range: `[-1, 1]`)
 >cyan, megenta, yellow, black
 
 e.g.
@@ -390,15 +390,5 @@ Values for `function`
 
 
 # More...
-
-
-
-
-
-
-
-
-
-
 
 
