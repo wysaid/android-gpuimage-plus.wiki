@@ -5,30 +5,30 @@
 
 Each step should start with '@'，and followed by the function name. There can be any spaces between them.
 
-For example: "@ method" and "@method" are both valid。There can be some characters after the 'method' separated by spaces. 
+For example: "@ method" and "@method" are both valid。There can be some characters after the 'method' separated by spaces.
 
 The characters between the 'method' and the next '@' will be passed to the paired parser.
 
-The rule string looks like this: 
+The rule string looks like this:
 
->"@ method0 &lt;args_for_method0&gt; @ method1 &lt;args_for_method1&gt; @ method2 &lt;args_for_method2&gt; ..."
+>"@ method0 `args_for_method0` @ method1 `args_for_method1` @ method2 `args_for_method2` ..."
 >
->&lt;args_for_method*&gt; represents for the additional arguments for the method*.
+>`args_for_method*` represents for the additional arguments for the method*.
 
 ## 1. curve
 
-#### curve format: "@curve &lt;arg1&gt; &lt;arg2&gt; ... &lt;argN&gt;"
+#### curve format: "@curve `arg1` `arg2` ... `argN`"
 
-&lt;argN&gt; has two kind: 
+`argN` has two kind:
 
 ```
-① "RGB (x1, y1) (xn, yn)", 
+① "RGB (x1, y1) (xn, yn)",
 ② "R (rx1, ry1) ... (rxn, ryn) G (gx1, gy1) ... (gxn, gyn) B (bx1, by1)...(bxn, byn)"
 
 The range of the numbers should be [0, 255].
 ```
 
-The R，G，B stands for the red, green and blue channel. 
+The R，G，B stands for the red, green and blue channel.
 
 The RGB stands for all the three channels.
 
@@ -36,28 +36,28 @@ The points after the channel name are the control points of that channel.
 
 There can be any spaces between each parameter.
 
-> The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools). 
+> The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools).
 
-Example: 
+Example:
 
 ```
-① To apply a curve-filter with control point (0, 0) (100, 200) (255, 255), 
+① To apply a curve-filter with control point (0, 0) (100, 200) (255, 255),
 
 The rule string is: "@curve RGB(0, 0) (100, 200) (255, 255)".
 
-② To apply a curve-filter with control point of 
-   R channel (0, 0) (100, 150) (255, 255), 
+② To apply a curve-filter with control point of
+   R channel (0, 0) (100, 150) (255, 255),
    RGB channel (0, 0) (200, 150) (255, 255),
-   
-The rule string is: 
+
+The rule string is:
 "@curve R(0, 0) (50, 25) (255, 255) G(0, 0) (100, 150) (255, 255) RGB(0, 0) (200, 150) (255, 255)".
 ```
 
-PS: if you have more than one continuous curve filters, you can merge them into one curve function. 
+PS: if you have more than one continuous curve filters, you can merge them into one curve function.
 
-This will reduce the processing time. 
+This will reduce the processing time.
 
-For example, if you're doing both of the two curve function above(example ① and ②) continuously, 
+For example, if you're doing both of the two curve function above(example ① and ②) continuously,
 
 You can write your rule like this: "@curve RGB(0, 0) (100, 200) (255, 255) R(0, 0) (50, 25) (255, 255) G(0, 0) (100, 150) (255, 255) RGB(0, 0) (200, 150) (255, 255)"
 
@@ -65,11 +65,11 @@ You can write your rule like this: "@curve RGB(0, 0) (100, 200) (255, 255) R(0, 
 
 ### 2.1 normal blend
 
-#### blend format: "@blend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
+#### blend format: "@blend `function` `texture` `intensity`"
 
 This function will scale the blending image to fit the dst image.
 
-Values for &lt;function&gt; should be:
+Values for `function` should be:
 
 ```
 
@@ -121,11 +121,11 @@ Tips: "AAA [BBB]" means BBB is short for AAA.
 
 The meaning of the blend modes can be found at [blend mode wiki](https://en.wikipedia.org/wiki/Blend_modes)
 
-&lt;texture&gt; means the resource image name with postfix. e.g. "demo.png".
+`texture` means the resource image name with postfix. e.g. "demo.png".
 
-&lt;intensity&gt; means blend intensity. Range: (0, 100&#93;.
+`intensity` means blend intensity. Range: (0, 100&#93;.
 
-Example: 
+Example:
 
 ```
 To do a 80% overlay blending with the resource image "src.jpg":
@@ -133,31 +133,31 @@ To do a 80% overlay blending with the resource image "src.jpg":
 "@blend ol src.jpg 80"
 "@blend overlay src.jpg 80"
 
-Both of the above strings are OK. 
-If you have set the image-loading callback, 
+Both of the above strings are OK.
+If you have set the image-loading callback,
 the name string "src.jpg" will be passed to your callback.
 If your callback returns the right image, you will get the right result.
-Or the filter may be invalid. 
+Or the filter may be invalid.
 Please see the demo for more details.
 ```
 
 ### 2.2 krblend
 
-#### krblend format: "@krblend &lt;function&gt; &lt;texture&gt; &lt;intensity&gt;"
+#### krblend format: "@krblend `function` `texture` `intensity`"
 
-&lt;function&gt; &lt;texture&gt; &lt;intensity&gt; are the same to [normal blend](#21-normal-blend)
+`function` `texture` `intensity` are the same to [normal blend](#21-normal-blend)
 
 >krblend will keep the resource image's aspect ratio while blending. (like AspectFill)
 
 ### 2.3 pixblend
 
-#### pixblend format: "@pixblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt;"
+#### pixblend format: "@pixblend `function` `color` `intensity`"
 
-&lt;function&gt; &lt;intensity&gt; are the same to [normal blend](#21-normal-blend)
+`function` `intensity` are the same to [normal blend](#21-normal-blend)
 
-&lt;color&gt; includes four float numbers, standing for a color's four channels(r, g, b, a). Range: &#91;0, 1&#93; or &#91;0, 255&#93;
+`color` includes four float numbers, standing for a color's four channels(r, g, b, a). Range: &#91;0, 1&#93; or &#91;0, 255&#93;
 
-Note: if the alpha of the provided color is bigger than 1.0, the four channels of the color will be divided by 255.0. 
+Note: if the alpha of the provided color is bigger than 1.0, the four channels of the color will be divided by 255.0.
 So the color RGBA(255, 0, 0, 255) is the same to RGBA(1, 0, 0, 1).
 
 Example:
@@ -165,24 +165,24 @@ Example:
 ```
 To do a 90% overlay blending with the color RGBA(255, 0, 0, 255):
 
-"@pixblend overlay 1 0 0 1 90"
+"@pixblend overlay 1 0 0 255 90"
 "@pixblend overlay 255 0 0 255 90"
 ```
 
 ### 2.4 selfblend
 
-#### selfblend format: "@selfblend &lt;function&gt; &lt;intensity&gt;"
+#### selfblend format: "@selfblend `function` `intensity`"
 
-&lt;function&gt; &lt;intensity&gt; are the same to [normal blend](#21-normal-blend)
+`function` `intensity` are the same to [normal blend](#21-normal-blend)
 
 "selfblend" will blend with the origin image.
 
 ### 2.5 vigblend
 
-#### vigblend format: "@vigblend &lt;function&gt; &lt;color&gt; &lt;intensity&gt; 
-&lt;low&gt; &lt;range&gt; &lt;centerX&gt; &lt;centerY&gt; [isLinear]"
+#### vigblend format: "@vigblend `function` `color` `intensity`
+`low` `range` `centerX` `centerY` [isLinear]"
 
-&lt;function&gt; &lt;color&gt; &lt;intensity&gt; is the same to [pixblend](#23-pixblend)
+`function` `color` `intensity` is the same to [pixblend](#23-pixblend)
 
 Values for [isLinear]: (Not necessary, default 0)
 ```
@@ -206,21 +206,21 @@ e.g.
 
 ## 3. adjust
 
-### adjust format: "@adjust &lt;function&gt; &lt;arg1&gt;...&lt;argN&gt;"
+### adjust format: "@adjust `function` `arg1`...`argN`"
 
-Values for  &lt;function&gt;:
+Values for  `function`:
 
 ```
 
 Tips: "AAA[BBB]" means BBB is short for AAA.
 
-brightness: 
+brightness:
   Param num: 1 (intensity), range: [-1, 1].
   e.g. "@adjust brightness 0.5"
 
-contrast: 
+contrast:
   Param num: 1 (intensity), range: intensity > 0.
-  
+
   If 0 < intensity < 1, the result's contrast is lower than the origin.
   If intensity = 1, the result is the same to the origin.
   if intensity > 1, the result's contrast is higher than the origin.
@@ -244,7 +244,7 @@ monochrome:
 
 sharpen:
   Param num: 1 (intensity), range: [0, 10].
-  
+
   If intensity = 0, the result is the same to the origin.
   If intensity > 0, the result is more sharp than the origin.
 
@@ -256,7 +256,7 @@ blur:
   If intensity = 0, the result is the same to the origin.
   If intensity > 0, the result is more blurred than the origin.
 
-This function is not recommanded, 
+This function is not recommanded,
 there are some other blur functions outof "adjust" module.
 
 whitebalance:
@@ -279,7 +279,7 @@ hsv:
   Param num: 6 (red, green, blue, magenta, yellow, cyan), range (all): [-1, 1].
 
   e.g. "@adjust hsv -1 -0.5 0.2 0.5 1 0.1 "
- 
+
 hsl:
   Param num: 3 (hue, saturation, luminance), range (all): [-1, 1].
 
@@ -293,18 +293,18 @@ level:
 exposure:
   Param num 1 (intensity), range: [-2, 2].
 
-  e.g. @adjust exposure 0.62 
+  e.g. @adjust exposure 0.62
 
 colorbalance:
   Param num 3 (redShift, greenShift, blueShift), range (all): [-1, 1].
 
   e.g. "@adjust colorbalance 0.65 0.41 -0.49 "
- 
+
 
 lut: (tips: lookup table)
   Param num 1 (lookup table resource name)
 
-  e.g. "@adjust lut lookup.png" 
+  e.g. "@adjust lut lookup.png"
 
   Note: lookup.png should be a 512x512 lookup table image file.
   It's a usefull function, you can see it in the demo(both Andoird&iOS).
@@ -312,22 +312,22 @@ lut: (tips: lookup table)
 
 ## 4. vignette
 
-### vignette format: "@vignette &lt;low&gt; &lt;range&gt; &lt;centerX&gt; &lt;centerY&gt;"
+### vignette format: "@vignette `low` `range` `centerX` `centerY`"
 
-Note: &lt;centerX&gt; &lt;centerY&gt; is not necessary. (Default 0.5)
+Note: `centerX` `centerY` is not necessary. (Default 0.5)
 
-e.g. "@vignette 0.1 0.9" , "@vignette 0.1 0.9 0.5 0.5" 
+e.g. "@vignette 0.1 0.9" , "@vignette 0.1 0.9 0.5 0.5"
 
 ## 5. colormul
 
-### colormul format: "@colormul &lt;function&gt; &lt;arg1&gt; ...&lt;argN&gt;"
+### colormul format: "@colormul `function` `arg1` ...`argN`"
 
-Values for &lt;function&gt;
+Values for `function`
 ```
 ① flt
 e.g. "@colormul flt 1.5"
-The all pixels of the origin image will be multiplied by 1.5. 
-  dst.rgb = src.rgb * 1.5; 
+The all pixels of the origin image will be multiplied by 1.5.
+  dst.rgb = src.rgb * 1.5;
   dst.a = src.a;
 
 ② vec
@@ -354,18 +354,18 @@ The all pixels of the origin image will be multiplied by the 3x3 mat.
 
 ```
 
-## 6. selcolor 
+## 6. selcolor
 
-### selcolor format: "@selcolor &lt;color1&gt; &lt;colorargs1&gt; ...&lt;colorN&gt; &lt;colorargsN&gt;"
+### selcolor format: "@selcolor `color1` `colorargs1` ...`colorN` `colorargsN`"
 
 It's just like the "selective color" function in Photoshop.
 
-Values for &lt;colorN&gt;:
+Values for `colorN`:
 ```
 red, green, blue, cyan, magenta, yellow, white, gray, black.
 ```
 
-&lt;colorargsN&gt; stands for the shifting of the specified color.
+`colorargsN` stands for the shifting of the specified color.
 It contains four float values: (Range: &#91;-1, 1&#93;)
 >cyan, megenta, yellow, black
 
@@ -374,9 +374,9 @@ e.g.
 
 ## 7. style
 
-### style format: "@style &lt;function&gt; &lt;arg1&gt; ... &lt;argN&gt;"
+### style format: "@style `function` `arg1` ... `argN`"
 
-Values for &lt;function&gt;
+Values for `function`
 ```
 
 ```
@@ -389,7 +389,7 @@ Values for &lt;function&gt;
 ## 10. dynamic
 
 
-# not finished... 
+# More...
 
 
 
