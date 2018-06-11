@@ -1,5 +1,4 @@
-
-The English version: https://github.com/wysaid/android-gpuimage-plus/wiki/Parsing-String-Rule-En
+"Click here for the English version":https://github.com/wysaid/android-gpuimage-plus/wiki/Parsing-String-Rule-(EN)
 
 本lib使用简单， 滤镜自定义可以全部通过纯文本配置来完成。 (编辑器: https://github.com/wysaid/cge-tools )
 
