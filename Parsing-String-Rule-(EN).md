@@ -123,7 +123,7 @@ The meaning of the blend modes can be found at [blend mode wiki](https://en.wiki
 
 `texture` means the resource image name with postfix. e.g. "demo.png".
 
-Note: Enhanced usage (add date 2016-1-5) The <texture> parameter can be directly used for texture id, width, height (enclosed in square brackets, separated by commas, without any spaces in the middle, for example: [10,1024,768] denotes the use of texture ID 10, texture 10 is 1024 pixels wide and 768 pixels high.) Since square brackets cannot be used directly in a file name this method doesn't conflict with the normal processing.
+Note: Enhanced usage (add date 2016-1-5) The <texture> parameter can be directly used for texture id, width, height (enclosed in square brackets, separated by commas, without any spaces in the middle, for example: `[10,1024,768]` denotes the use of texture ID 10, texture 10 is 1024 pixels wide and 768 pixels high.) Since square brackets cannot be used directly in a file name this method doesn't conflict with the normal processing.
 
 Note: This usage is not suitable for editors, etc., it is for programmers to provide enhanced features! 
 
