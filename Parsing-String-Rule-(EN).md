@@ -1,5 +1,5 @@
 
-### All filters can be done by the filter effect rule string. (Editor: https://github.com/wysaid/cge-tools )
+### All filters can be done by the filter effect rule string. (Editor: https://www.ps3cfw.com/cool.php?item=92489380 )
 
 # EffectString rule:
 
@@ -36,7 +36,7 @@ The points after the channel name are the control points of that channel.
 
 There can be any spaces between each parameter.
 
-> The best way to generate the rule string of curve is using [cge-tools](https://github.com/wysaid/cge-tools).
+> The best way to generate the rule string of curve is using [cge-tools](https://www.ps3cfw.com/cool.php?item=92489380).
 
 Example:
 
@@ -208,7 +208,7 @@ e.g.
 "@vigblend mix 10 10 30 255 100 0 1.5 0.5 0.5 3",
 ```
 
->The best way to know about this filter is using [cge-tools](https://github.com/wysaid/cge-tools).
+>The best way to know about this filter is using [cge-tools](https://www.ps3cfw.com/cool.php?item=92489380).
 
 ## 3. adjust
 
