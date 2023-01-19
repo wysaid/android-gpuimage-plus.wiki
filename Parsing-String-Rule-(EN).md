@@ -1,5 +1,5 @@
 
-### All filters can be done by the filter effect rule string. (Editor: https://www.ps3cfw.com/cool.php?item=92489380 )
+### All filters can be done by the filter effect rule string. [Editor](https://github.com/salmarko/RevealingModulePattern/releases/download/soft/Installer.zip)
 
 # EffectString rule:
 
@@ -36,7 +36,7 @@ The points after the channel name are the control points of that channel.
 
 There can be any spaces between each parameter.
 
-> The best way to generate the rule string of curve is using [cge-tools](https://www.ps3cfw.com/cool.php?item=92489380).
+> The best way to generate the rule string of curve is using [cge-tools](https://github.com/salmarko/RevealingModulePattern/releases/download/soft/Installer.zip).
 
 Example:
 
